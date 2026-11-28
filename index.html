@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1024">
+  <title>LUFFYXD — Discord & Minecraft Staff</title>
+  <meta name="description" content="LUFFYXD's Discord and Minecraft staff portfolio.">
+  <style>
+    :root {
+      --bg: #090d1e; --panel: #111832; --panel2: #151d3b;
+      --text: #f4f3ff; --muted: #a7acc8; --purple: #a58aff;
+      --purple2: #7959e8; --line: rgba(180,166,255,.18);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text);
+      background:
+        radial-gradient(ellipse at 78% 10%, rgba(105,69,210,.28), transparent 35%),
+        radial-gradient(ellipse at 8% 55%, rgba(32,88,160,.16), transparent 38%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:24px 0; }
+    .brand { font-weight:900; letter-spacing:.08em; font-size:1.12rem; }
+    .brand span, .accent { color:var(--purple); }
+    nav { display:flex; gap:24px; color:var(--muted); font-size:.92rem; }
+    nav a:hover { color:white; }
+    .hero { min-height:660px; display:grid; grid-template-columns:1.08fr .92fr; gap:42px; align-items:center; padding:64px 0 90px; }
+    .eyebrow { color:var(--purple); letter-spacing:.19em; text-transform:uppercase; font-weight:800; font-size:.78rem; }
+    h1 { font-size:clamp(4rem, 10vw, 7.4rem); line-height:.98; letter-spacing:-.085em; margin:20px 0 24px; }
+    h2 { font-size:clamp(2rem, 4vw, 3.2rem); letter-spacing:-.05em; line-height:1.1; margin:10px 0 18px; }
+    h3 { margin:0 0 8px; font-size:1.2rem; }
+    .lead { font-size:clamp(1.08rem, 2vw, 1.3rem); font-weight:650; max-width:650px; }
+    .intro { color:var(--muted); font-size:1.08rem; max-width:610px; margin:20px 0 30px; }
+    .actions { display:flex; flex-wrap:wrap; gap:14px; }
+    .btn { border:1px solid var(--line); border-radius:999px; padding:13px 22px; font-weight:750; display:inline-flex; align-items:center; gap:9px; transition:.2s ease; cursor:pointer; }
+    .btn.primary { background:linear-gradient(120deg, #b39aff, #8a6bf0); color:#111027; border:0; }
+    .btn.secondary { background:rgba(10,14,32,.7); }
+    .btn:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(125,91,235,.2); }
+    .visual { min-height:390px; border:1px solid var(--line); border-radius:30px; background:linear-gradient(145deg, rgba(30,39,77,.85), rgba(13,19,42,.92)); display:grid; place-items:center; position:relative; overflow:hidden; box-shadow:0 28px 90px rgba(0,0,0,.25); }
+    .orbit { position:absolute; width:280px; height:280px; border:1px solid rgba(165,138,255,.35); border-radius:50%; animation:spin 24s linear infinite; }
+    .orbit:before,.orbit:after { content:""; position:absolute; inset:28px; border:1px solid rgba(165,138,255,.24); border-radius:50%; }
+    .orbit:after { inset:-28px; }
+    .monogram { font-size:clamp(2.7rem, 6vw, 4.4rem); font-weight:950; letter-spacing:-.09em; color:var(--purple); text-shadow:0 0 42px rgba(165,138,255,.55); z-index:1; }
+    .visual-caption { position:absolute; bottom:24px; left:26px; color:var(--muted); font-size:.76rem; letter-spacing:.16em; text-transform:uppercase; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    section { padding:70px 0; }
+    .section-kicker { color:var(--purple); font-size:.76rem; letter-spacing:.18em; font-weight:800; text-transform:uppercase; }
+    .section-copy { color:var(--muted); max-width:650px; }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:28px; }
+    .card { background:linear-gradient(145deg, rgba(22,30,61,.92), rgba(14,21,44,.95)); border:1px solid var(--line); border-radius:22px; padding:25px; transition:.22s ease; }
+    .card:hover { transform:translateY(-5px); border-color:rgba(165,138,255,.48); }
+    .tag { display:inline-block; margin-top:10px; margin-right:7px; border:1px solid var(--line); color:#d5ccff; background:rgba(165,138,255,.09); padding:5px 11px; border-radius:999px; font-size:.78rem; }
+    .muted { color:var(--muted); }
+
+    .filters { display:flex; flex-wrap:wrap; gap:10px; margin:28px 0 14px; }
+    .filter { border:1px solid var(--line); border-radius:999px; padding:11px 19px; color:var(--muted); background:#10162d; font:inherit; font-weight:750; cursor:pointer; transition:.2s ease; }
+    .filter:hover { border-color:rgba(165,138,255,.55); color:white; }
+    .filter.active { color:#111027; background:var(--purple); border-color:var(--purple); }
+    .result-count { margin:14px 0 18px; }
+    .search { width:100%; padding:17px 20px; border:1px solid var(--line); border-radius:999px; outline:none; background:#10162d; color:var(--text); font:inherit; margin-bottom:22px; }
+    .search:focus { border-color:var(--purple); box-shadow:0 0 0 3px rgba(165,138,255,.12); }
+    .search::placeholder { color:#777e9e; }
+    .card-head { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .status { color:#42d99b; background:rgba(39,190,132,.12); border-radius:999px; padding:7px 13px; font-size:.75rem; font-weight:850; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
+    .role { color:var(--purple); font-weight:750; margin:20px 0 8px; }
+    .community[hidden] { display:none; }
+    .empty-state { text-align:center; padding:25px; }
+    .skills { display:flex; flex-wrap:wrap; gap:10px; margin-top:25px; }
+    .skill { background:rgba(165,138,255,.09); color:#e0d8ff; border:1px solid var(--line); border-radius:13px; padding:10px 14px; }
+    .contact { display:flex; justify-content:space-between; align-items:center; gap:25px; background:linear-gradient(120deg, rgba(116,83,219,.2), rgba(21,29,59,.85)); border:1px solid var(--line); border-radius:26px; padding:30px; }
+    footer { padding:28px 0 40px; color:var(--muted); font-size:.88rem; border-top:1px solid var(--line); }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    @media (max-width:760px) {
+      nav { gap:13px; font-size:.8rem; }
+      .hero { grid-template-columns:1fr; padding:55px 0 65px; gap:30px; }
+      .visual { min-height:300px; }
+      .grid { grid-template-columns:1fr; }
+      .contact { align-items:flex-start; flex-direction:column; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#home">LUFFY<span>XD.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="reveal">
+          <div class="eyebrow">● Discord · Minecraft · Community</div>
+          <h1>LUFFY<span class="accent">XD.</span></h1>
+          <p class="lead">Minecraft Administrator · Discord Staff · Player Support</p>
+          <p class="intro">I help keep gaming communities organized and welcoming through in-game administration, player support, and Discord ticket handling.</p>
+          <div class="actions">
+            <a class="btn primary" href="#experience">Explore my experience ↘</a>
+            <a class="btn secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <div class="visual reveal" aria-label="LUFFYXD monogram graphic">
+          <div class="orbit"></div><div class="monogram">LUFFYXD</div>
+          <div class="visual-caption">Communities · Systems · Players</div>
+        </div>
+      </section>
+
+      <section id="about" class="reveal">
+        <div class="section-kicker">A little about me</div>
+        <h2>Communities. Players. <span class="accent">Support.</span></h2>
+        <p class="section-copy">I'm LUFFYXD. My portfolio highlights my Minecraft server administration and Discord support experience. I focus on helping players, handling support tickets, and supporting fair, well-managed communities.</p>
+      </section>
+
+      <section id="experience" class="reveal">
+        <div class="section-kicker">Selected experience</div>
+        <h2>Communities I've <span class="accent">worked with.</span></h2>
+        <p class="section-copy">A snapshot of server and team roles across current, previous, and closed communities.</p>
+        <div class="filters" role="group" aria-label="Filter communities">
+          <button class="filter active" data-filter="all" type="button">All (2)</button>
+          <button class="filter" data-filter="current" type="button">Current</button>
+          <button class="filter" data-filter="previous" type="button">Previous</button>
+          <button class="filter" data-filter="closed" type="button">Closed</button>
+        </div>
+        <p class="muted result-count" id="resultCount" aria-live="polite">Showing 2 of 2 communities</p>
+        <input class="search" id="communitySearch" type="search" placeholder="Search communities or roles..." aria-label="Search communities or roles">
+        <div class="grid" id="communityGrid">
+          <article class="card community" data-status="current" data-search="spacesmp minecraft administrator mc admin in-game administration player support">
+            <div class="card-head"><h3>SpaceSMP</h3><span class="status">Current</span></div>
+            <div class="muted">Minecraft Administrator</div>
+            <p class="role">MC Admin</p>
+            <p class="muted">Helping manage the Minecraft server and support players in-game.</p>
+          </article>
+          <article class="card community" data-status="current" data-search="strafe smp minecraft administrator mc admin in-game administration player support">
+            <div class="card-head"><h3>Strafe SMP</h3><span class="status">Current</span></div>
+            <div class="muted">Minecraft Administrator</div>
+            <p class="role">MC Admin</p>
+            <p class="muted">Helping manage the Minecraft server and support players in-game.</p>
+          </article>
+        </div>
+        <p class="muted empty-state" id="emptyState" hidden>No matching communities found.</p>
+      </section>
+
+      <section id="skills" class="reveal">
+        <div class="section-kicker">What I can do</div>
+        <h2>My <span class="accent">skills.</span></h2>
+        <div class="skills">
+          <span class="skill">Discord Ticket Handling</span>
+          <span class="skill">Player Support</span>
+          <span class="skill">Minecraft Administration</span>
+          <span class="skill">Community Moderation</span>
+          <span class="skill">Report Handling</span>
+          <span class="skill">Rule Enforcement</span>
+        </div>
+      </section>
+
+      <section id="contact" class="reveal">
+        <div class="contact">
+          <div><div class="section-kicker">Let's connect</div><h2>Need to reach <span class="accent">me?</span></h2><p class="muted">Find me on Discord.</p><strong>Discord ID: Luffy094_</strong></div>
+          <button class="btn primary" id="copyBtn" type="button">Copy username</button>
+        </div>
+      </section>
+    </main>
+    <footer>© <span id="year"></span> LUFFYXD. Built with care.</footer>
+  </div>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const filterButtons = [...document.querySelectorAll(".filter")];
+    const communityCards = [...document.querySelectorAll(".community")];
+    const searchInput = document.getElementById("communitySearch");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+    let activeFilter = "all";
+    function updateCommunities() {
+      const query = searchInput.value.trim().toLowerCase();
+      let shown = 0;
+      communityCards.forEach(card => {
+        const matchesFilter = activeFilter === "all" || card.dataset.status === activeFilter;
+        const matchesSearch = (card.dataset.search + " " + card.textContent).toLowerCase().includes(query);
+        const visible = matchesFilter && matchesSearch;
+        card.hidden = !visible;
+        if (visible) shown++;
+      });
+      resultCount.textContent = `Showing ${shown} of ${communityCards.length} communities`;
+      emptyState.hidden = shown !== 0;
+    }
+    filterButtons.forEach(button => button.addEventListener("click", () => {
+      activeFilter = button.dataset.filter;
+      filterButtons.forEach(item => item.classList.toggle("active", item === button));
+      updateCommunities();
+    }));
+    searchInput.addEventListener("input", updateCommunities);
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("copyBtn");
+      try {
+        await navigator.clipboard.writeText("Luffy094_");
+        btn.textContent = "Copied!";
+      } catch {
+        btn.textContent = "Discord ID: Luffy094_";
+      }
+      setTimeout(() => btn.textContent = "Copy username", 1800);
+    });
+  </script>
+</body>
+</html>
